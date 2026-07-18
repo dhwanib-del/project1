@@ -1,0 +1,180 @@
+/* ============================================================
+   FACE//TRACE — Global Design System
+   ============================================================ */
+
+:root {
+  /* ── Colors ──────────────────────────────────────────────── */
+  --bg:              #09090a;
+  --bg-warm:         #0d0c0b;
+  --surface:         #131210;
+  --surface-mid:     #1b1916;
+  --border:          rgba(230, 220, 200, 0.07);
+  --border-mid:      rgba(230, 220, 200, 0.14);
+  --border-bright:   rgba(230, 220, 200, 0.28);
+
+  --text-primary:    #e8e0d0;
+  --text-secondary:  rgba(232, 224, 208, 0.52);
+  --text-tertiary:   rgba(232, 224, 208, 0.28);
+  --text-label:      rgba(232, 224, 208, 0.38);
+
+  --accent:          #c8a96e;
+  --accent-dim:      rgba(200, 169, 110, 0.22);
+  --accent-glow:     rgba(200, 169, 110, 0.40);
+
+  /* ── Map / Canvas ────────────────────────────────────────── */
+  --route-base:      rgba(228, 218, 202, 0.22);
+  --route-active:    rgba(248, 240, 224, 0.88);
+  --route-perm:      rgba(228, 218, 202, 0.58);
+  --station-fill:    #fff8f0;
+  --glow-soft:       rgba(200, 169, 110, 0.20);
+  --glow-mid:        rgba(200, 169, 110, 0.44);
+  --glow-hard:       rgba(255, 248, 235, 0.70);
+  --particle:        rgba(240, 230, 215, 0.60);
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-sans:       'Poppins', sans-serif;
+  --font-script:     'Pinyon Script', cursive;
+  --font-mono:       'SF Mono', 'Fira Mono', 'Courier New', monospace;
+
+  --tracking-tight:  -0.02em;
+  --tracking-wide:   0.12em;
+  --tracking-xwide:  0.22em;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-6:   24px;
+  --sp-8:   32px;
+  --sp-12:  48px;
+  --sp-16:  64px;
+  --sp-24:  96px;
+
+  /* ── Type Scale ──────────────────────────────────────────── */
+  --text-2xs: 0.5625rem;  /* 9px  — micro labels     */
+  --text-xs:  0.625rem;   /* 10px — map labels        */
+  --text-sm:  0.75rem;    /* 12px — secondary UI      */
+  --text-md:  0.875rem;   /* 14px — body              */
+  --text-lg:  1rem;       /* 16px — primary           */
+  --text-xl:  1.25rem;    /* 20px — subheadings       */
+  --text-2xl: 1.75rem;    /* 28px — headings          */
+  --text-3xl: 2.5rem;     /* 40px — display           */
+  --text-4xl: 3.75rem;    /* 60px — wordmark          */
+  --text-5xl: 5.5rem;     /* 88px — hero              */
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:    100ms;
+  --dur-mid:     260ms;
+  --dur-slow:    480ms;
+  --dur-xslow:   800ms;
+  --dur-page:    600ms;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --r-xs:   2px;
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   14px;
+  --r-full: 9999px;
+}
+
+/* ── Reset ────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus ────────────────────────────────────────────────── */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* ── Base Elements ────────────────────────────────────────── */
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ── Subtle film grain overlay ────────────────────────────── */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ── Utility classes ──────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
